@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Bill | FreshMart</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<main class="bill-container">
+    <div class="bill-header">
+        <h1>🌿 FreshMart</h1>
+        <p>Fresh choices, happy lives.</p>
+        <h2>Order Bill</h2>
+        <p>Order ID: #{{ order['order_id'] }}</p>
+        <p>Date: {{ order['order_date'] }}</p>
+    </div>
+
+    <section class="bill-customer">
+        <h3>Customer Details</h3>
+        <p><strong>Name:</strong> {{ order['name'] }}</p>
+        <p><strong>Phone:</strong> {{ order['phone'] }}</p>
+        <p><strong>Address:</strong> {{ order['address'] }}</p>
+    </section>
+
+    <table class="bill-table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item['name'] }}</td>
+                <td>₹{{ "%.2f"|format(item['price']) }}</td>
+                <td>{{ item['quantity'] }}</td>
+                <td>₹{{ "%.2f"|format(item['subtotal']) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="bill-total">
+        <span>Total Amount</span>
+        <span>₹{{ "%.2f"|format(order['total_amount']) }}</span>
+    </div>
+
+    <p class="bill-status">
+        Order Status: <strong>{{ order['status'] }}</strong>
+    </p>
+
+    <div class="bill-actions">
+        <button onclick="window.print()" class="shop-button">
+            🖨️ Print Bill
+        </button>
+        <a href="/" class="shop-button">Continue Shopping</a>
+    </div>
+
+    <p class="bill-thanks">Thank you for shopping with FreshMart! 💚</p>
+</main>
+
+</body>
+</html>

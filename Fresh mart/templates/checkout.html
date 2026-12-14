@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | FreshMart</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">🌿 FreshMart</a>
+    <a href="{{ url_for('cart') }}" class="cart-link">← Back to Cart</a>
+</header>
+
+<main class="shop-section">
+    <p class="eyebrow">ALMOST THERE!</p>
+    <h2>Checkout & Billing 🛍️</h2>
+
+    <div class="checkout-layout">
+        <form method="POST" class="checkout-form">
+            <h3>Customer Details</h3>
+
+            <label for="name">Full Name</label>
+            <input id="name" name="name" required maxlength="100">
+
+            <label for="phone">Phone Number</label>
+            <input id="phone" name="phone" type="tel"
+                   pattern="[0-9]{10,15}" required maxlength="15">
+
+            <label for="address">Delivery Address</label>
+            <textarea id="address" name="address"
+                      required maxlength="500"></textarea>
+
+            <button class="checkout-button" type="submit">
+                Place Order & Generate Bill
+            </button>
+        </form>
+
+        <aside class="cart-summary">
+            <h3>Order Summary</h3>
+
+            {% for item in cart_items %}
+            <div class="summary-line">
+                <span>{{ item.product['name'] }} × {{ item.quantity }}</span>
+                <span>₹{{ "%.2f"|format(item.subtotal) }}</span>
+            </div>
+            {% endfor %}
+
+            <div class="summary-total">
+                <span>Total</span>
+                <span>₹{{ "%.2f"|format(total) }}</span>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer>
+    <a href="/" class="logo">🌿 FreshMart</a>
+    <p>Fresh choices, happy lives.</p>
+</footer>
+
+</body>
+</html>

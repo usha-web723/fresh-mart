@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FreshMart | Shopkeeper Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="fm-login-body">
+
+    <div class="fm-login-container">
+
+        <!-- LEFT SIDE -->
+        <section class="fm-login-left">
+
+            <div class="fm-brand">
+                <span class="fm-brand-icon">🌿</span>
+                <span>FreshMart</span>
+            </div>
+
+            <div class="fm-illustration">
+                <div class="fm-circle"></div>
+
+                <div class="fm-basket">
+                    <span>🍎</span>
+                    <span>🥦</span>
+                    <span>🥕</span>
+                    <span>🍊</span>
+                    <span>🥬</span>
+                </div>
+
+                <div class="fm-basket-body"></div>
+                <div class="fm-basket-handle"></div>
+
+                <div class="fm-leaf leaf-one">🌿</div>
+                <div class="fm-leaf leaf-two">🍃</div>
+                <div class="fm-sparkle sparkle-one">✦</div>
+                <div class="fm-sparkle sparkle-two">✧</div>
+            </div>
+
+            <div class="fm-left-text">
+                <h1>Fresh choices,<br>better living.</h1>
+                <p>Fresh groceries, happy homes.</p>
+            </div>
+
+            <div class="fm-left-footer">
+                FRESHNESS YOU CAN TRUST
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT SIDE -->
+        <section class="fm-login-right">
+
+            <div class="fm-login-card">
+
+                <div class="fm-login-logo">🌱</div>
+
+                <p class="fm-eyebrow">WELCOME BACK</p>
+
+                <h2>Shopkeeper Login</h2>
+
+                <p class="fm-login-subtitle">
+                    Sign in to manage your FreshMart store.
+                </p>
+
+                <!-- Error message from Flask -->
+                {% if error %}
+                    <div class="fm-error-message">
+                             {{ error }}
+                    </div>
+                {% endif %}
+
+                <form method="POST" action="{{ url_for('admin_login') }}">
+
+                    <div class="fm-form-group">
+                        <label for="username">Username</label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required>
+                    </div>
+
+                    <div class="fm-form-group">
+                        <label for="password">Password</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+                    </div>
+
+                    <button type="submit" class="fm-login-button">
+                        Sign In <span>→</span>
+                    </button>
+
+                </form>
+
+                <div class="fm-security-note">
+                    <span>🔒</span>
+                    Authorized shopkeeper access only
+                </div>
+
+            </div>
+
+            <p class="fm-copyright">
+                © 2026 FreshMart | All rights reserved.
+            </p>
+
+        </section>
+
+    </div>
+
+</body>
+</html>

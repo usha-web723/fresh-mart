@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FreshMart | Online Grocery Store</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <a href="{{ url_for('home') }}" class="logo">
+        🌿 FreshMart
+    </a>
+
+    <form action="{{ url_for('home') }}"
+          method="GET"
+          class="search-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search groceries..."
+            value="{{ search }}"
+        >
+
+        <button type="submit">🔍</button>
+
+    </form>
+
+    <a href="{{ url_for('cart') }}" class="cart-link">
+        🛒 My Cart
+    </a>
+
+</header>
+
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <p class="eyebrow">
+            FRESHNESS AT YOUR DOORSTEP
+        </p>
+
+        <h1>
+            Good Food.<br>
+            Good Mood. 💚
+        </h1>
+
+        <p>
+            Fresh groceries, everyday essentials, and great prices
+            — all in one place.
+        </p>
+
+        <a href="#products" class="shop-button">
+            Shop Now →
+        </a>
+
+    </div>
+
+    <div class="hero-decoration">
+        🥑 🥦 🍎
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features">
+
+    <div>🌱 <span>Fresh Products</span></div>
+
+    <div>💚 <span>Affordable Prices</span></div>
+
+    <div>🛒 <span>Easy Shopping</span></div>
+
+</section>
+
+
+<!-- ================= PRODUCTS SECTION ================= -->
+
+<main class="shop-section" id="products">
+
+    <div class="section-heading">
+
+        <div>
+
+            <p class="eyebrow">
+                HANDPICKED FOR YOU
+            </p>
+
+            <h2>Shop Fresh Groceries</h2>
+
+        </div>
+
+        <span class="product-count">
+            {{ products|length }} products
+        </span>
+
+    </div>
+
+
+    <!-- CATEGORY FILTERS -->
+
+    <div class="categories">
+
+        <a
+            href="{{ url_for('home') }}"
+            class="category-chip
+            {% if not selected_category %}active{% endif %}"
+        >
+            All Products
+        </a>
+
+        {% for cat in categories %}
+
+        <a
+            href="{{ url_for('home', category=cat['category']) }}"
+            class="category-chip
+            {% if selected_category == cat['category'] %}active{% endif %}"
+        >
+            {{ cat['category'] }}
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- PRODUCT GRID -->
+
+    {% if products %}
+
+    <div class="product-grid">
+
+        {% for product in products %}
+
+        <article class="product-card">
+
+            <!-- PRODUCT IMAGE -->
+
+            <div class="product-image">
+
+                {% if product['image'] %}
+
+                    <img
+                        src="{{ url_for(
+                            'static',
+                            filename='images/' + product['image']
+                        ) }}"
+                        alt="{{ product['name'] }}"
+                        class="product-photo"
+                        loading="lazy"
+                        onerror="this.style.display='none';
+                                 this.nextElementSibling.style.display='flex';"
+                    >
+
+                    <div class="product-placeholder"
+                         style="display: none;">
+                        🛒
+                    </div>
+
+                {% else %}
+
+                    <div class="product-placeholder">
+                        🛒
+                    </div>
+
+                {% endif %}
+
+
+                <!-- STOCK STATUS -->
+
+                {% if product['stock'] > 0 %}
+
+                    <span class="stock-badge">
+                        In Stock
+                    </span>
+
+                {% else %}
+
+                    <span class="stock-badge out-of-stock-badge">
+                        Out of Stock
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- PRODUCT DETAILS -->
+
+            <div class="product-info">
+
+                <p class="product-category">
+                    {{ product['category'] }}
+                </p>
+
+                <h3>
+                    {{ product['name'] }}
+                </h3>
+
+
+                <div class="product-bottom">
+
+                    <div>
+
+                        <span class="price">
+                            ₹{{ "%.2f"|format(product['price']) }}
+                        </span>
+
+                        <p class="stock-text">
+                            {{ product['stock'] }} available
+                        </p>
+
+                    </div>
+
+
+                    <!-- ADD TO CART -->
+
+                    {% if product['stock'] > 0 %}
+
+                    <form
+                        action="{{ url_for(
+                            'add_to_cart',
+                            product_id=product['product_id']
+                        ) }}"
+                        method="POST"
+                    >
+
+                        <button
+                            type="submit"
+                            class="add-button"
+                        >
+                            + Add
+                        </button>
+
+                    </form>
+
+                    {% else %}
+
+                    <button
+                        type="button"
+                        class="add-button"
+                        disabled
+                    >
+                        Sold Out
+                    </button>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- NO PRODUCTS FOUND -->
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div>🥬</div>
+
+        <h3>No products found</h3>
+
+        <p>
+            Try another search or category.
+        </p>
+
+        <a href="{{ url_for('home') }}"
+           class="shop-button">
+            View All Products
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <a href="{{ url_for('home') }}" class="logo">
+        🌿 FreshMart
+    </a>
+
+    <p>Fresh choices, happy lives.</p>
+
+    <p>
+        © 2026 FreshMart | All rights reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart | FreshMart</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">🌿 FreshMart</a>
+    <a href="/" class="cart-link">← Continue Shopping</a>
+</header>
+
+<main class="shop-section">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">YOUR SELECTION</p>
+            <h2>My Shopping Cart 🛒</h2>
+        </div>
+    </div>
+
+    {% if cart_items %}
+    <div class="cart-layout">
+        <section class="cart-items">
+
+            {% for item in cart_items %}
+            <article class="cart-item">
+                <div class="cart-product-icon">
+                    {% if item.product['category'] == 'Fruits' %}
+                        🍎
+                    {% elif item.product['category'] == 'Vegetables' %}
+                        🥦
+                    {% elif item.product['category'] == 'Dairy' %}
+                        🥛
+                    {% elif item.product['category'] == 'Bakery' %}
+                        🍞
+                    {% else %}
+                        🧃
+                    {% endif %}
+                </div>
+
+                <div class="cart-product-details">
+                    <h3>{{ item.product['name'] }}</h3>
+                    <p>₹{{ "%.2f"|format(item.product['price']) }} each</p>
+
+                    <form method="POST"
+                          action="{{ url_for('update_cart',
+                              product_id=item.product['product_id']) }}"
+                          class="quantity-form">
+
+                        <label for="qty-{{ item.product['product_id'] }}">
+                            Quantity:
+                        </label>
+
+                        <input id="qty-{{ item.product['product_id'] }}"
+                               type="number"
+                               name="quantity"
+                               value="{{ item.quantity }}"
+                               min="0"
+                               max="{{ item.product['stock'] }}"
+                               required>
+
+                        <button type="submit" class="small-button">
+                            Update
+                        </button>
+                    </form>
+
+                    <form method="POST"
+                          action="{{ url_for('remove_from_cart',
+                              product_id=item.product['product_id']) }}">
+                        <button type="submit" class="remove-button">
+                            Remove
+                        </button>
+                    </form>
+                </div>
+
+                <strong class="cart-subtotal">
+                    ₹{{ "%.2f"|format(item.subtotal) }}
+                </strong>
+            </article>
+            {% endfor %}
+
+        </section>
+
+        <aside class="cart-summary">
+            <h3>Order Summary</h3>
+
+            <div class="summary-line">
+                <span>Items</span>
+                <span>{{ cart_items|length }}</span>
+            </div>
+
+            <div class="summary-line">
+                <span>Delivery</span>
+                <span>Free</span>
+            </div>
+
+            <div class="summary-total">
+                <span>Total</span>
+                <span>₹{{ "%.2f"|format(total) }}</span>
+            </div>
+
+            <a href="{{ url_for('checkout') }}"
+               class="checkout-button">
+                Proceed to Checkout →
+            </a>
+
+            <p class="secure-note">💚 Fresh groceries, happy customers.</p>
+        </aside>
+    </div>
+
+    {% else %}
+    <div class="empty-state">
+        <div>🛒</div>
+        <h3>Your cart is empty</h3>
+        <p>Let's fill it with something fresh!</p>
+        <a href="/" class="shop-button">Explore Groceries</a>
+    </div>
+    {% endif %}
+</main>
+
+<footer>
+    <a href="/" class="logo">🌿 FreshMart</a>
+    <p>Fresh choices, happy lives.</p>
+</footer>
+
+</body>
+</html>
